@@ -1,0 +1,50 @@
+name: Live sites liveness check
+
+# Weekly guard for the "Live sites" section of this portfolio.
+# GitHub runs this itself — no external scheduler involved.
+# On failure it opens (or updates) a single tracking issue; when the
+# checks pass again it comments and closes that issue automatically.
+
+on:
+  schedule:
+    - cron: "0 14 * * 1" # Mondays 14:00 UTC (~8-9 AM Central)
+  workflow_dispatch: # allow a manual run from the Actions tab
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check every Live sites card
+        id: check
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/check_live_sites.py --file index.html --report report.md \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Open, update, or close the tracking issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ steps.check.outcome }}
+        run: |
+          TITLE="⚠️ Live sites check failed"
+          EXISTING=$(gh issue list --state open --search "in:title \"$TITLE\"" \
+            --json number --jq '.[0].number // empty')
+          if [ "$OUTCOME" = "failure" ]; then
+            if [ -n "$EXISTING" ]; then
+              gh issue comment "$EXISTING" --body-file report.md
+            else
+              gh issue create --title "$TITLE" --body-file report.md
+            fi
+          elif [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" \
+              --body "✅ All Live sites checks pass again — closing."
+            gh issue close "$EXISTING"
+          fi
