@@ -7,11 +7,14 @@ accurate, and that no live site is missing or sneaking in unstyled.
 
 FAIL (workflow fails, an issue is opened/updated):
   - a card's live-site URL does not return HTTP 200
-  - a card's repo is gone, or its GitHub Pages is disabled while the card
-    is still listed
+  - a card links to its repo's github.io URL while that repo's GitHub
+    Pages is disabled (cards hosted elsewhere, e.g. Cloudflare Workers,
+    and private repos are exempt — their URLs are still verified)
   - a repo has Pages enabled (has_pages) but its site does not return 200
-    (a stale flag — this is how the retired ai-subdomains project kept
-    appearing after its page was deleted)
+    AND the repo has been untouched for over 180 days (a stale flag —
+    this is how the retired ai-subdomains project kept appearing after
+    its page was deleted; an active repo whose root 404s is only a
+    warning, since file/media hosts serve files without an index page)
 
 WARN (printed in the report, does not fail the run):
   - a repo has a live Pages site but no card in index.html (it can only
@@ -26,6 +29,7 @@ Exit code: 1 if any FAIL, else 0. Standard library only.
 """
 
 import argparse
+from datetime import datetime, timezone
 import json
 import os
 import re
@@ -146,9 +150,13 @@ def main():
                          f"{status if status else 'no response (unreachable)'} (expected 200).")
         info = gh_api(f"/repos/{args.owner}/{c['repo']}", token)
         if info is None:
-            fails.append(f"**{c['repo']}** — repo not found via the GitHub API.")
+            # A private repo is invisible to this token: not an error.
+            # The URL check above is the part that must hold.
+            warns.append(f"**{c['repo']}** — repo not visible via the GitHub API "
+                         f"(private repo?) — Pages and description checks skipped; "
+                         f"the live URL was still verified.")
             continue
-        if not info.get("has_pages"):
+        if c["url"].startswith(f"https://{args.owner}.github.io/") and not info.get("has_pages"):
             fails.append(f"**{c['repo']}** — GitHub Pages is disabled for this repo, "
                          f"but its card is still listed.")
         repo_desc = " ".join((info.get("description") or "").split())
@@ -167,10 +175,25 @@ def main():
         url = f"https://{args.owner}.github.io/{name}/"
         status = http_status(url)
         if status != 200:
-            fails.append(f"**{name}** — Pages is enabled (has_pages) but {url} returned "
-                         f"{status if status else 'no response'} — stale flag on a dead or "
-                         f"retired site. Disable Pages on the repo or restore the site.")
-        else:
+            # A repo with no index page 404s at its root even while Pages
+            # serves its files (e.g. a media host the game loads from).
+            # Only an untouched repo counts as a stale flag.
+            pushed = r.get("pushed_at") or ""
+            try:
+                last_push = datetime.strptime(pushed, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+                idle_days = (datetime.now(timezone.utc) - last_push).days
+            except ValueError:
+                idle_days = 9999
+            if idle_days > 180:
+                fails.append(f"**{name}** — Pages is enabled (has_pages) but {url} returned "
+                             f"{status if status else 'no response'}, and the repo has been "
+                             f"untouched for {idle_days} days — stale flag on a dead or "
+                             f"retired site. Disable Pages on the repo or restore the site.")
+            else:
+                warns.append(f"**{name}** — Pages root {url} returned "
+                             f"{status if status else 'no response'}, but the repo is active "
+                             f"(last push {idle_days}d ago) — likely a file/media host with "
+                             f"no index page, not a visitable site.")
             warns.append(f"**{name}** — live Pages site with no card in index.html "
                          f"(it can only appear via the auto-discover script, unstyled).")
 
