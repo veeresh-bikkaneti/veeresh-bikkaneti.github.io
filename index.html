@@ -559,20 +559,7 @@
   @keyframes chair-loop { 0%, 52% { transform: scale(1); opacity: .75; } 68% { transform: scale(1.3); opacity: 1; } 84%, 100% { transform: scale(1); opacity: 1; } }
 
   /* branch — ai subdomains: limbs draw from the root, children pop in order */
-  #sites [data-motion="branch"] .limb { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  #sites [data-motion="branch"] .kid { transform: scale(0); }
-  #sites [data-motion="branch"].in .limb { animation: ink-draw .45s ease-out both; }
-  #sites [data-motion="branch"].in .limb:nth-of-type(2) { animation-delay: .18s; }
-  #sites [data-motion="branch"].in .limb:nth-of-type(3) { animation-delay: .3s; }
-  #sites [data-motion="branch"].in .limb:nth-of-type(4) { animation-delay: .42s; }
-  #sites [data-motion="branch"].in .kid { animation: kid-pop .3s ease-out both; }
-  #sites [data-motion="branch"].in .k1 { animation-delay: .55s; }
-  #sites [data-motion="branch"].in .k2 { animation-delay: .7s; }
-  #sites [data-motion="branch"].in .k3 { animation-delay: .85s; }
   @keyframes kid-pop { 0% { transform: scale(0); } 70% { transform: scale(1.1); } 100% { transform: scale(1); } }
-  @keyframes branch-draw-loop { 0% { stroke-dashoffset: 1; } 35%, 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
-  @keyframes kid-pop-loop { 0% { transform: scale(0); } 12% { transform: scale(1.1); } 18%, 88% { transform: scale(1); } 100% { transform: scale(0); } }
-
   /* hover / keyboard-focus loops — touch devices never see these */
   @media (hover: hover) {
     #sites [data-motion="nib"]:is(:hover,:focus-within) .nib { animation: nib-tilt 1.8s ease-in-out infinite; }
@@ -593,14 +580,6 @@
     #sites [data-motion="council"]:is(:hover,:focus-within) .s3 { animation-delay: .24s; }
     #sites [data-motion="council"]:is(:hover,:focus-within) .s4 { animation-delay: .36s; }
     #sites [data-motion="council"]:is(:hover,:focus-within) .chair { animation: chair-loop 2.8s ease-in-out infinite; }
-    #sites [data-motion="branch"]:is(:hover,:focus-within) .limb { animation: branch-draw-loop 3.6s linear infinite; }
-    #sites [data-motion="branch"]:is(:hover,:focus-within) .limb:nth-of-type(2) { animation-delay: .18s; }
-    #sites [data-motion="branch"]:is(:hover,:focus-within) .limb:nth-of-type(3) { animation-delay: .3s; }
-    #sites [data-motion="branch"]:is(:hover,:focus-within) .limb:nth-of-type(4) { animation-delay: .42s; }
-    #sites [data-motion="branch"]:is(:hover,:focus-within) .kid { animation: kid-pop-loop 3.6s ease-out infinite; }
-    #sites [data-motion="branch"]:is(:hover,:focus-within) .k1 { animation-delay: .55s; }
-    #sites [data-motion="branch"]:is(:hover,:focus-within) .k2 { animation-delay: .7s; }
-    #sites [data-motion="branch"]:is(:hover,:focus-within) .k3 { animation-delay: .85s; }
   }
   @keyframes ink-redraw { 0% { stroke-dashoffset: 1; } 55%, 100% { stroke-dashoffset: 0; } }
 }
@@ -856,40 +835,9 @@
 /* ===== Pixar scene: branch ===== */
 /* branch — ai subdomains, pixar */
 @media (prefers-reduced-motion: no-preference) {
-  #sites .card[data-motion="branch"] .scene-art .rootp,
-  #sites .card[data-motion="branch"] .scene-art .pill { transform-box: fill-box; transform-origin: center; }
-  #sites .card[data-motion="branch"] .scene-art .limb { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); opacity: 0; }
-  #sites .card[data-motion="branch"] .scene-art .rootp { transform: scale(0); opacity: 0; }
-  #sites .card[data-motion="branch"] .scene-art .pill { transform: scale(0); }
-  #sites .card[data-motion="branch"] .scene-art .pill-hl { opacity: 0; }
-  #sites .card[data-motion="branch"] .scene-art .cursor { transform-box: fill-box; transform-origin: 0 0; transform: translate(196px, 56px) scale(1.3); }
-  #sites .card[data-motion="branch"].in .scene-art .rootp { animation: px-branch-pop .45s cubic-bezier(.34,1.56,.64,1) .1s both; }
-  #sites .card[data-motion="branch"].in .scene-art .limb { animation: px-branch-grow .35s ease-out both; }
-  #sites .card[data-motion="branch"].in .scene-art .l0 { animation-delay: .4s; }
-  #sites .card[data-motion="branch"].in .scene-art .l1 { animation-delay: .5s; }
-  #sites .card[data-motion="branch"].in .scene-art .l2 { animation-delay: .6s; }
-  #sites .card[data-motion="branch"].in .scene-art .l3 { animation-delay: .7s; }
-  #sites .card[data-motion="branch"].in .scene-art .pill { animation: px-branch-pop .4s cubic-bezier(.34,1.56,.64,1) both; }
-  #sites .card[data-motion="branch"].in .scene-art .p1 { animation-delay: .8s; }
-  #sites .card[data-motion="branch"].in .scene-art .p2 { animation-delay: .92s; }
-  #sites .card[data-motion="branch"].in .scene-art .p3 { animation-delay: 1.04s; }
-  #sites .card[data-motion="branch"].in .scene-art .cursor { animation: px-branch-cursor 1s ease-in-out 1.2s both; }
-  #sites .card[data-motion="branch"].in .scene-art .pill-hl { animation: px-branch-fade .3s ease-out 1.75s both; }
-  @keyframes px-branch-pop { 0% { transform: scale(0); opacity: 0; } 55% { transform: scale(1.13,.9); opacity: 1; } 78% { transform: scale(.96,1.05); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
-  @keyframes px-branch-grow { to { transform: scaleY(1); opacity: 1; } }
   @keyframes px-branch-fade { to { opacity: .28; } }
   @keyframes px-branch-cursor { 0% { transform: translate(196px, 56px) scale(1.3); } 62% { transform: translate(213px, 79px) scale(1.3); } 80% { transform: translate(213px, 79px) scale(1.05); } 100% { transform: translate(213px, 79px) scale(1.3); } }
   @media (hover: hover) {
-    #sites .card[data-motion="branch"]:is(:hover,:focus-within) .scene-art .limb { animation: px-branch-grow-loop 4.4s ease-out infinite; }
-    #sites .card[data-motion="branch"]:is(:hover,:focus-within) .scene-art .l1 { animation-delay: .25s; }
-    #sites .card[data-motion="branch"]:is(:hover,:focus-within) .scene-art .l2 { animation-delay: .35s; }
-    #sites .card[data-motion="branch"]:is(:hover,:focus-within) .scene-art .l3 { animation-delay: .45s; }
-    #sites .card[data-motion="branch"]:is(:hover,:focus-within) .scene-art .pill { animation: px-branch-pop-loop 4.4s cubic-bezier(.34,1.56,.64,1) infinite; }
-    #sites .card[data-motion="branch"]:is(:hover,:focus-within) .scene-art .p1 { animation-delay: .55s; }
-    #sites .card[data-motion="branch"]:is(:hover,:focus-within) .scene-art .p2 { animation-delay: .65s; }
-    #sites .card[data-motion="branch"]:is(:hover,:focus-within) .scene-art .p3 { animation-delay: .75s; }
-    #sites .card[data-motion="branch"]:is(:hover,:focus-within) .scene-art .cursor { animation: px-branch-cursor-loop 4.4s ease-in-out infinite; }
-    #sites .card[data-motion="branch"]:is(:hover,:focus-within) .scene-art .pill-hl { animation: px-branch-hl-loop 4.4s ease-out infinite; }
   }
   @keyframes px-branch-grow-loop { 0% { transform: scaleY(0); opacity: 0; } 22%, 86% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(0); opacity: 0; } }
   @keyframes px-branch-pop-loop { 0% { transform: scale(0); opacity: 0; } 10% { transform: scale(1.12,.92); opacity: 1; } 16%, 88% { transform: scale(1); opacity: 1; } 100% { transform: scale(0); opacity: 0; } }
@@ -933,7 +881,7 @@
         <ul class="stats" aria-label="At a glance">
             <li><strong>20+</strong> years in software delivery</li>
             <li>Certified ScrumMaster</li>
-            <li><strong id="stat-sites">10</strong> live sites</li>
+            <li><strong id="stat-sites">9</strong> live sites</li>
             <li><strong id="stat-repos">45+</strong> public repos</li>
             <li>Lincoln, Nebraska</li>
           </ul>
@@ -980,7 +928,7 @@
       <div class="wrap">
         <div class="section-head rv">
           <div>
-            <h2 id="sites-title">Live sites <span class="count" id="sites-count">10</span></h2>
+            <h2 id="sites-title">Live sites <span class="count" id="sites-count">9</span></h2>
             <p>Everything I host on GitHub Pages — tools, learning resources, and my blog.</p>
           </div>
         </div>
@@ -1508,62 +1456,6 @@
               <p class="desc">Multi-agent AI analysis council (Vision, Technical Librarian, Empathy Analyst, and a Chairperson) delivered as a VS Code extension, Chrome extension, and web app.</p>
               <div class="meta"><span class="tag live">Live</span><span class="lang" style="--dot:#3178c6">TypeScript</span></div>
               <div class="links"><a href="https://github.com/veeresh-bikkaneti/LLMcouncil">Source code</a></div>
-            </article>
-          </li>
-          <li>
-            <article class="card rv" data-repo="ai-subdomains" data-motion="branch">
-              <div class="card-scene" aria-hidden="true"><svg class="scene-art" viewBox="0 0 300 110" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-  <defs>
-    <linearGradient id="cl-branch-win" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#FFF6E8"/>
-    </linearGradient>
-  </defs>
-  <rect width="300" height="110" fill="#FFE9D6"/>
-  <ellipse cx="150" cy="105" rx="112" ry="4.5" fill="#22304A" opacity=".15"/>
-  <rect x="38" y="8" width="224" height="94" rx="16" fill="url(#cl-branch-win)"/>
-  <rect x="38" y="8" width="224" height="21" rx="10" fill="#22304A"/>
-  <rect x="38" y="22" width="224" height="7" fill="#22304A"/>
-  <circle cx="54" cy="18" r="3.5" fill="#FF6B5E"/>
-  <circle cx="68" cy="18" r="3.5" fill="#FFC53D"/>
-  <circle cx="82" cy="18" r="3.5" fill="#2EC4A6"/>
-  <rect x="94" y="12.5" width="118" height="11" rx="5.5" fill="#FFFFFF" opacity=".95"/>
-  <g class="rootp">
-    <rect x="114" y="34" width="72" height="19" rx="9.5" fill="#7C6BD9"/>
-    <circle cx="126" cy="43.5" r="3" fill="#fff" opacity=".9"/>
-    <rect x="134" y="40.5" width="30" height="6" rx="3" fill="#fff" opacity=".75"/>
-    <ellipse cx="134" cy="38" rx="13" ry="3.2" fill="#fff" opacity=".4"/>
-  </g>
-  <rect class="limb l0" x="147.5" y="53" width="5" height="10" rx="2.5" fill="#22304A" opacity=".5"/>
-  <path class="limb l1" d="M148 61c-4 8-52 5-62 13l-.5 5.5c12-9.5 52-7.5 64-13.5z" fill="#22304A" opacity=".5"/>
-  <rect class="limb l2" x="147.5" y="63" width="5" height="13" rx="2.5" fill="#22304A" opacity=".5"/>
-  <path class="limb l3" d="M152 61c4 8 52 5 62 13l.5 5.5c-12-9.5-52-7.5-64-13.5z" fill="#22304A" opacity=".5"/>
-  <g class="pill p1">
-    <rect x="57" y="76" width="54" height="17" rx="8.5" fill="#3FA7E8"/>
-    <circle cx="68" cy="84.5" r="2.8" fill="#fff"/>
-    <rect x="76" y="82" width="20" height="5" rx="2.5" fill="#fff" opacity=".8"/>
-  </g>
-  <g class="pill p2">
-    <rect x="123" y="76" width="54" height="17" rx="8.5" fill="#2EC4A6"/>
-    <circle cx="134" cy="84.5" r="2.8" fill="#fff"/>
-    <rect x="142" y="82" width="20" height="5" rx="2.5" fill="#fff" opacity=".8"/>
-  </g>
-  <g class="pill p3">
-    <rect x="189" y="76" width="54" height="17" rx="8.5" fill="#FF6B5E"/>
-    <circle cx="200" cy="84.5" r="2.8" fill="#fff"/>
-    <rect x="208" y="82" width="20" height="5" rx="2.5" fill="#fff" opacity=".8"/>
-    <ellipse cx="205" cy="79.5" rx="11" ry="2.8" fill="#fff" opacity=".4"/>
-  </g>
-  <rect class="pill-hl" x="189" y="76" width="54" height="17" rx="8.5" fill="#fff"/>
-  <path class="cursor" fill="#22304A" stroke="#FFFFFF" stroke-width="1.5" d="M1 1.6C1 .5 2.2-.2 3.1.6L15.3 9c1 .8.5 2.3-.7 2.3h-4l2.9 5.4c.5.9-.2 2-1.2 2l-2.1-.1c-.6 0-1.1-.3-1.4-.9L6.3 12.9l-3 2.9c-.9.8-2.3.2-2.3-.9z"/>
-</svg></div>
-              <div class="card-top">
-                <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="limb" pathLength="1" d="M12 6.5V11"/><path class="limb" pathLength="1" d="M12 11c0 3.5-7 2.8-7 6.7"/><path class="limb" pathLength="1" d="M12 11v6.7"/><path class="limb" pathLength="1" d="M12 11c0 3.5 7 2.8 7 6.7"/><circle cx="12" cy="4.5" r="2"/><circle class="kid k1" cx="5" cy="19.5" r="1.8"/><circle class="kid k2" cx="12" cy="19.5" r="1.8"/><circle class="kid k3" cx="19" cy="19.5" r="1.8"/></svg></span>
-                <div><h3><a href="https://veeresh-bikkaneti.github.io/ai-subdomains/">ai subdomains</a></h3></div>
-              </div>
-              <p class="desc">Published on GitHub Pages.</p>
-              <div class="meta"><span class="tag live">Live</span><span class="lang" style="--dot:#f1e05a">JavaScript</span></div>
-              <div class="links"><a href="https://github.com/veeresh-bikkaneti/ai-subdomains">Source code</a></div>
             </article>
           </li>
         </ul>
