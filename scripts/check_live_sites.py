@@ -134,8 +134,15 @@ def main():
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
     fails, warns = [], []
 
+    page_text = open(args.file, encoding="utf-8").read()
+    # Repos the page's auto-discover script is told never to list
+    # (e.g. meridian-media, a media host with no index page).
+    m = re.search(r"EXCLUDED\s*=\s*new Set\(\[([^\]]*)\]\)", page_text)
+    excluded = set()
+    if m:
+        excluded = {n.strip().strip("\"'").lower() for n in m.group(1).split(",") if n.strip()}
     parser = SitesCards()
-    parser.feed(open(args.file, encoding="utf-8").read())
+    parser.feed(page_text)
     cards = parser.cards
     if not cards:
         fails.append("No #sites cards found in index.html — parser or page structure changed.")
@@ -170,6 +177,8 @@ def main():
         name = r["name"]
         if name.lower() == self_repo or not r.get("has_pages"):
             continue
+        if name.lower() in excluded:
+            continue  # curated out of the auto-discover list on purpose
         if name.lower() in card_repos:
             continue
         url = f"https://{args.owner}.github.io/{name}/"

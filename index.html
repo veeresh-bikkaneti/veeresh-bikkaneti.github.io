@@ -1663,6 +1663,10 @@
       const USER = "veeresh-bikkaneti";
       const known = new Set([...document.querySelectorAll("[data-repo]")].map(el => el.dataset.repo.toLowerCase()));
       known.add(`${USER}.github.io`);
+      // Never auto-list these: meridian-media is a media host with no index page
+      // (its root 404s; the Meridian game loads its journal files from it), and
+      // ai-subdomains is retired. Both are curated out on purpose.
+      const EXCLUDED = new Set(["meridian-media", "ai-subdomains"]);
       try {
         const res = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`, { headers: { Accept: "application/vnd.github+json" } });
         if (!res.ok) return;
@@ -1671,7 +1675,7 @@
         const statRepos = document.getElementById("stat-repos");
         if (statRepos && repos.length) statRepos.textContent = repos.length;
 
-        const extra = sources.filter(r => r.has_pages && !known.has(r.name.toLowerCase()));
+        const extra = sources.filter(r => r.has_pages && !known.has(r.name.toLowerCase()) && !EXCLUDED.has(r.name.toLowerCase()));
         if (!extra.length) return;
         const grid = document.getElementById("sites-grid-more");
         for (const r of extra) {
