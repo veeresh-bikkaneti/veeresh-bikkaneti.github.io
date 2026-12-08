@@ -526,7 +526,7 @@
   @keyframes pan-l { 0%, 100% { transform: rotate(2.5deg); } 50% { transform: rotate(-2.5deg); } }
   @keyframes pan-r { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
 
-  /* chip — antigravity local: orbit ring fades in, chip rises; ring turns on hover */
+  /* chip — homeport: orbit ring fades in, chip rises; ring turns on hover */
   #sites [data-motion="chip"] .orbit { opacity: 0; stroke-dasharray: .06 .05; }
   #sites [data-motion="chip"].in .orbit { animation: fade-in .8s ease-out both; }
   #sites [data-motion="chip"].in .chip-body { animation: chip-rise .7s ease-out both; }
@@ -728,7 +728,7 @@
   @keyframes px-sca-sway-r { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.2deg); } }
 }
 /* ===== Pixar scene: chip ===== */
-/* chip — antigravity local, pixar */
+/* chip — homeport, pixar */
 @media (prefers-reduced-motion: no-preference) {
   #sites .card[data-motion="chip"] .scene-art .lap,
   #sites .card[data-motion="chip"] .scene-art .chipx,
@@ -1242,7 +1242,7 @@
             </article>
           </li>
           <li>
-            <article class="card rv" data-repo="antigravity-local" data-motion="chip">
+            <article class="card rv" data-repo="homeport" data-motion="chip">
               <div class="card-scene" aria-hidden="true"><svg class="scene-art" viewBox="0 0 300 110" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
   <defs>
     <linearGradient id="cl-chip-body" x1="0" y1="0" x2="0" y2="1">
@@ -1295,11 +1295,11 @@
 </svg></div>
               <div class="card-top">
                 <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="orbit" cx="12" cy="12" r="10.8" pathLength="1"/><g class="chip-body"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></g></svg></span>
-                <div><h3><a href="https://veeresh-bikkaneti.github.io/antigravity-local/">antigravity local</a></h3></div>
+                <div><h3><a href="https://veeresh-bikkaneti.github.io/homeport/">Homeport</a></h3></div>
               </div>
-              <p class="desc">Local Antigravity: run the Google Antigravity SDK against a model on your own computer, served by Ollama. No cloud account, no API key. One command to set up, or one Docker image.</p>
+              <p class="desc">Homeport runs the Google Antigravity SDK against a model on your own computer, served by Ollama. One command to set up, or one Docker image. Includes a step-by-step guide, the architecture diagrams, and a side-scrolling game that plays the same setup from zero to coding.</p>
               <div class="meta"><span class="tag live">Live</span><span class="lang" style="--dot:#e34c26">HTML</span></div>
-              <div class="links"><a href="https://github.com/veeresh-bikkaneti/antigravity-local">Source code</a></div>
+              <div class="links"><a href="https://github.com/veeresh-bikkaneti/homeport">Source code</a></div>
             </article>
           </li>
           <li>

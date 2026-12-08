@@ -7,6 +7,10 @@ accurate, and that no live site is missing or sneaking in unstyled.
 
 FAIL (workflow fails, an issue is opened/updated):
   - a card's live-site URL does not return HTTP 200
+  - a card's repo has been renamed on GitHub (the API answers under the
+    new name, so the repo lookup succeeds while the card's name and
+    github.io link are stale — this is how the antigravity-local →
+    homeport rename slipped past this check)
   - a card links to its repo's github.io URL while that repo's GitHub
     Pages is disabled (cards hosted elsewhere, e.g. Cloudflare Workers,
     and private repos are exempt — their URLs are still verified)
@@ -163,6 +167,13 @@ def main():
                          f"(private repo?) — Pages and description checks skipped; "
                          f"the live URL was still verified.")
             continue
+        actual_name = info.get("name") or ""
+        if actual_name and actual_name.lower() != c["repo"].lower():
+            fails.append(f"**{c['repo']}** — this repo was renamed to "
+                         f"**{actual_name}** on GitHub, so the card's name and link "
+                         f"are stale. Its site now lives at "
+                         f"https://{args.owner}.github.io/{actual_name}/ — update the "
+                         f"card's data-repo, title, and links to match.")
         if c["url"].startswith(f"https://{args.owner}.github.io/") and not info.get("has_pages"):
             fails.append(f"**{c['repo']}** — GitHub Pages is disabled for this repo, "
                          f"but its card is still listed.")
